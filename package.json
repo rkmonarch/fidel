@@ -19,6 +19,7 @@
   "dependencies": {
     "autopass": "^3.4.1",
     "b4a": "^1.6.7",
+    "bare-pack": "^2.0.1",
     "bare-path": "^2.1.0",
     "corestore": "^7.9.2",
     "expo": "~55.0.23",
