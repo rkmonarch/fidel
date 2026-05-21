@@ -11,5 +11,6 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 *.bundle
-*.bundle.js
+# *.bundle.js excluded globally but we DO commit backend/bundle.js (worklet build artifact)
+!backend/bundle.js
 web-build/

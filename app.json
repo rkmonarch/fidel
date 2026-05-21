@@ -1,37 +1,46 @@
 {
   "expo": {
-    "name": "Bare",
-    "slug": "bare-expo",
+    "name": "Fidel",
+    "slug": "fidel",
     "version": "1.0.0",
     "newArchEnabled": true,
     "orientation": "portrait",
-    "scheme": "to.holepunch.bare.expo",
+    "scheme": "com.fidel.app",
     "icon": "./assets/images/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/images/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FFFFFF"
     },
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "to.holepunch.bare.expo"
+      "supportsTablet": false,
+      "bundleIdentifier": "com.fidel.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Fidel needs camera access to scan QR codes when adding accounts.",
+        "NSFaceIDUsageDescription": "Fidel uses Face ID to protect your authenticator vault."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FFFFFF"
       },
-      "package": "to.holepunch.bare.expo"
+      "package": "com.fidel.app",
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.CAMERA"
+      ]
     },
     "plugins": [
       ["expo-router"],
+      ["expo-camera", { "cameraPermission": "Fidel needs camera access to scan QR codes." }],
+      ["expo-local-authentication"],
       [
         "expo-build-properties",
         {
-          "android": {
-            "minSdkVersion": 29
-          }
+          "android": { "minSdkVersion": 29 }
         }
       ]
     ]
