@@ -8,8 +8,8 @@ import {
   ActivityIndicator, SafeAreaView, StatusBar,
 } from 'react-native'
 import { Stack } from 'expo-router'
-import { useBiometrics } from './hooks/useBiometrics'
-import { Colors, Typography, Spacing, Radius, Shadows } from './theme'
+import { useBiometrics } from '../src/hooks/useBiometrics'
+import { Colors, Typography, Spacing, Radius, Shadows } from '../src/theme'
 
 function LockScreen ({ onUnlock }: { onUnlock: () => void }) {
   const { isAvailable, biometricType, authenticate } = useBiometrics()

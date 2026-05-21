@@ -25,7 +25,7 @@ export function CountdownRing ({
   const progress = Math.max(0, Math.min(1, remaining / period))
   const strokeDashoffset = circumference * (1 - progress)
 
-  let stroke = Colors.ringFill
+  let stroke: string = Colors.ringFill
   if (remaining <= 3) stroke = Colors.ringDanger
   else if (remaining <= 8) stroke = Colors.ringWarning
 

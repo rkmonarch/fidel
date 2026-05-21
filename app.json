@@ -3,7 +3,7 @@
     "name": "Fidel",
     "slug": "fidel",
     "version": "1.0.0",
-    "newArchEnabled": true,
+    "newArchEnabled": false,
     "orientation": "portrait",
     "scheme": "com.fidel.app",
     "icon": "./assets/images/icon.png",

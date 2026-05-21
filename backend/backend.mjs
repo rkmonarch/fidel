@@ -85,9 +85,9 @@ async function handleMessage (msg) {
 const ACCOUNTS_PREFIX = 'fidel/account/'
 
 // ─── Storage Path ─────────────────────────────────────────────────────────────
-// Passed from the RN side as the first argument, or falls back to cwd.
+// Injected by useRPC.ts as a preamble global before the bundle runs.
 
-const storageDir = (Bare.argv && Bare.argv[0]) || path.join('.', 'fidel-vault')
+const storageDir = globalThis.__fidelStorageDir || path.join('.', 'fidel-vault')
 
 if (!fs.existsSync(storageDir)) {
   fs.mkdirSync(storageDir, { recursive: true })

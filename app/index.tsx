@@ -7,11 +7,11 @@ import {
   TouchableOpacity, Alert, StatusBar, RefreshControl,
 } from 'react-native'
 import { useRouter } from 'expo-router'
-import { useRPC, useRPCEvent } from './hooks/useRPC'
-import { AccountCard, Account, CodeInfo } from './components/AccountCard'
-import { SyncStatusBadge } from './components/SyncStatusBadge'
-import { EmptyState } from './components/EmptyState'
-import { Colors, Typography, Spacing, Radius, Shadows } from './theme'
+import { useRPC, useRPCEvent } from '../src/hooks/useRPC'
+import { AccountCard, Account, CodeInfo } from '../src/components/AccountCard'
+import { SyncStatusBadge } from '../src/components/SyncStatusBadge'
+import { EmptyState } from '../src/components/EmptyState'
+import { Colors, Typography, Spacing, Radius, Shadows } from '../src/theme'
 
 type CodeMap = Record<string, CodeInfo>
 

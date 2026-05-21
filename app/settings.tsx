@@ -10,9 +10,9 @@ import {
 import { useRouter } from 'expo-router'
 import * as Clipboard from 'expo-clipboard'
 import * as Haptics from 'expo-haptics'
-import { useRPC } from './hooks/useRPC'
-import { useBiometrics } from './hooks/useBiometrics'
-import { Colors, Typography, Spacing, Radius, Shadows } from './theme'
+import { useRPC } from '../src/hooks/useRPC'
+import { useBiometrics } from '../src/hooks/useBiometrics'
+import { Colors, Typography, Spacing, Radius, Shadows } from '../src/theme'
 
 function Section ({ title, children }: { title: string; children: React.ReactNode }) {
   return (

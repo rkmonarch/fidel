@@ -9,8 +9,8 @@ import {
 } from 'react-native'
 import { useRouter } from 'expo-router'
 import { CameraView, useCameraPermissions } from 'expo-camera'
-import { useRPC } from './hooks/useRPC'
-import { Colors, Typography, Spacing, Radius, Shadows } from './theme'
+import { useRPC } from '../src/hooks/useRPC'
+import { Colors, Typography, Spacing, Radius, Shadows } from '../src/theme'
 
 type Tab = 'scan' | 'manual'
 
