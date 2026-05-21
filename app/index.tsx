@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import {
   View, Text, FlatList, StyleSheet, SafeAreaView,
-  TouchableOpacity, Alert, StatusBar, RefreshControl,
+  TouchableOpacity, Alert, StatusBar, RefreshControl, Image,
 } from 'react-native'
 import { useRouter } from 'expo-router'
 import { useRPC, useRPCEvent } from '../src/hooks/useRPC'
@@ -88,13 +88,19 @@ export default function HomeScreen () {
 
       {/* Header */}
       <View style={styles.header}>
-        <View>
-          <Text style={styles.title}>Fidel</Text>
-          <Text style={styles.subtitle}>
-            {accounts.length === 0
-              ? 'No accounts'
-              : `${accounts.length} account${accounts.length !== 1 ? 's' : ''}`}
-          </Text>
+        <View style={styles.headerTitle}>
+          <Image
+            source={require('../assets/images/icon.png')}
+            style={styles.headerIcon}
+          />
+          <View>
+            <Text style={styles.title}>Fidel</Text>
+            <Text style={styles.subtitle}>
+              {accounts.length === 0
+                ? 'No accounts'
+                : `${accounts.length} account${accounts.length !== 1 ? 's' : ''}`}
+            </Text>
+          </View>
         </View>
         <View style={styles.headerActions}>
           <SyncStatusBadge peerCount={peerCount} />
@@ -149,6 +155,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     paddingTop: Spacing.md,
     paddingBottom: Spacing.sm,
+  },
+  headerTitle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  headerIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
   },
   title: {
     fontSize: Typography.titleSize,

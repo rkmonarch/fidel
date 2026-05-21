@@ -5,7 +5,7 @@
 import React, { useState, useEffect } from 'react'
 import {
   View, Text, TouchableOpacity, StyleSheet,
-  ActivityIndicator, SafeAreaView, StatusBar,
+  ActivityIndicator, SafeAreaView, StatusBar, Image,
 } from 'react-native'
 import { Stack } from 'expo-router'
 import { useBiometrics } from '../src/hooks/useBiometrics'
@@ -44,9 +44,10 @@ function LockScreen ({ onUnlock }: { onUnlock: () => void }) {
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="dark-content" backgroundColor={Colors.background} />
       <View style={styles.content}>
-        <View style={styles.logoMark}>
-          <Text style={styles.logoLetter}>F</Text>
-        </View>
+        <Image
+          source={require('../assets/images/icon.png')}
+          style={styles.logoMark}
+        />
 
         <Text style={styles.appName}>Fidel</Text>
         <Text style={styles.tagline}>Your private authenticator</Text>
@@ -99,20 +100,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
   },
   logoMark: {
-    width: 84,
-    height: 84,
+    width: 90,
+    height: 90,
     borderRadius: 22,
-    backgroundColor: Colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
     marginBottom: Spacing.lg,
     ...Shadows.button,
-  },
-  logoLetter: {
-    fontSize: 46,
-    fontWeight: '800',
-    color: Colors.textInverse,
-    letterSpacing: -1,
   },
   appName: {
     fontSize: 34,

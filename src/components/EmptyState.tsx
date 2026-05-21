@@ -4,7 +4,7 @@
 
 import React from 'react'
 import {
-  View, Text, StyleSheet, TouchableOpacity, ScrollView,
+  View, Text, StyleSheet, TouchableOpacity, ScrollView, Image,
 } from 'react-native'
 import { useRouter } from 'expo-router'
 import { Colors, Typography, Spacing, Radius, Shadows } from '../theme'
@@ -40,9 +40,10 @@ export function EmptyState () {
     >
       {/* Hero */}
       <View style={styles.hero}>
-        <View style={styles.logoMark}>
-          <Text style={styles.logoLetter}>F</Text>
-        </View>
+        <Image
+          source={require('../../assets/images/icon.png')}
+          style={styles.logoMark}
+        />
         <Text style={styles.heroTitle}>Welcome to Fidel</Text>
         <Text style={styles.heroSubtitle}>
           Your 2FA codes, fully private.{'\n'}No servers. No cloud. Just yours.
@@ -115,12 +116,9 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.lg,
   },
   logoMark: {
-    width: 72,
-    height: 72,
+    width: 80,
+    height: 80,
     borderRadius: 20,
-    backgroundColor: Colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
     marginBottom: Spacing.md,
     ...Shadows.button,
   },
