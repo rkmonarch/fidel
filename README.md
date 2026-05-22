@@ -10,11 +10,33 @@ A **privacy-first, zero-infrastructure TOTP authenticator** built with React Nat
 
 ## Why Fidel?
 
-Most authenticator apps either store your secrets in a cloud you don't control, or leave syncing as an afterthought. Fidel is designed around three principles:
+Most authenticator apps make you choose between convenience (cloud backup) and privacy (local only). Fidel removes that tradeoff — your secrets stay on your device and sync directly to your other devices, with no server ever in the middle.
 
-- **Local-first** — secrets are stored encrypted on your device using iOS/Android secure storage. Nothing is sent anywhere by default.
-- **Private by design** — no accounts, no sign-up, no telemetry.
-- **P2P sync (coming soon)** — pair devices directly and your vault replicates over an encrypted, serverless connection via Hyperswarm.
+### vs. Google Authenticator / Microsoft Authenticator
+
+| | Google / Microsoft | Fidel |
+|---|---|---|
+| Secret storage | Synced to Google/Microsoft servers | Device only, encrypted at rest |
+| Account required | Yes (Google/Microsoft account) | No — zero sign-up |
+| Vendor lock-in | Lose your account → lose your codes | Secrets are yours, no dependency |
+| Open source | Closed source | Fully auditable |
+| Sync | Cloud (their servers) | P2P direct device-to-device |
+
+### vs. Authy
+
+- **No phone number required** — Authy ties your vault to a phone number; if Twilio locks your account, you're locked out. Fidel has no registration at all.
+- **No proprietary server** — Authy backups live on Authy's servers. Fidel syncs peer-to-peer.
+- **No single point of failure** — Authy going down or shutting down means you lose access. Fidel has no central service to go down.
+
+### vs. 1Password / Bitwarden TOTP
+
+- **Free forever** — 1Password requires a paid plan for TOTP. Fidel is MIT licensed with no subscription.
+- **Purpose-built** — password managers bolt on TOTP as a feature. Fidel is offline-first and built around authenticator UX.
+- **No master password risk** — your 2FA codes aren't bundled with your passwords in a single breach target.
+
+### The core difference
+
+> Most authenticators make a **security vs. convenience** tradeoff — no backup (risky) or cloud backup (trusts a third party). Fidel's P2P sync removes that tradeoff: multi-device, fully encrypted, zero servers.
 
 ---
 
