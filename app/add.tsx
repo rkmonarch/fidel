@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import { useRouter } from 'expo-router'
 import { CameraView, useCameraPermissions } from 'expo-camera'
-import { useRPC } from '../src/hooks/useRPC'
+import { useVault } from '../src/hooks/useVault'
 import { Colors, Typography, Spacing, Radius, Shadows } from '../src/theme'
 
 type Tab = 'scan' | 'manual'
@@ -151,13 +151,15 @@ function ManualEntry ({ onSubmit, loading }: { onSubmit: (data: any) => void; lo
 
 export default function AddAccountScreen () {
   const router = useRouter()
-  const { request } = useRPC()
+  const vault = useVault()
   const [tab, setTab] = useState<Tab>('scan')
   const [loading, setLoading] = useState(false)
 
-  const addAccount = useCallback(async (params: object) => {
+  const addAccount = useCallback(async (params: {
+    issuer: string; account: string; secret: string; digits?: number; period?: number
+  }) => {
     setLoading(true)
-    const res = await request<{ ok: boolean; error?: string }>('account:add', params)
+    const res = await vault.addAccount(params)
     setLoading(false)
 
     if (!res.ok) {
@@ -165,7 +167,7 @@ export default function AddAccountScreen () {
       return
     }
     router.back()
-  }, [request, router])
+  }, [vault, router])
 
   const handleQRScanned = useCallback((data: string) => {
     const parsed = parseOtpauth(data)
@@ -175,7 +177,13 @@ export default function AddAccountScreen () {
       ])
       return
     }
-    addAccount(parsed)
+    addAccount({
+      issuer: parsed.issuer,
+      account: parsed.account,
+      secret: parsed.secret,
+      digits: parsed.digits,
+      period: parsed.period,
+    })
   }, [addAccount])
 
   return (

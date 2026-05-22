@@ -1,66 +1,29 @@
 // app/index.tsx
 // Home screen — live list of TOTP accounts with 1-second polling.
 
-import React, { useState, useEffect, useCallback, useRef } from 'react'
+import React, { useState, useCallback } from 'react'
 import {
   View, Text, FlatList, StyleSheet, SafeAreaView,
   TouchableOpacity, Alert, StatusBar, RefreshControl, Image,
 } from 'react-native'
 import { useRouter } from 'expo-router'
-import { useRPC, useRPCEvent } from '../src/hooks/useRPC'
-import { AccountCard, Account, CodeInfo } from '../src/components/AccountCard'
+import { useVault } from '../src/hooks/useVault'
+import { AccountCard } from '../src/components/AccountCard'
 import { SyncStatusBadge } from '../src/components/SyncStatusBadge'
 import { EmptyState } from '../src/components/EmptyState'
 import { Colors, Typography, Spacing, Radius, Shadows } from '../src/theme'
 
-type CodeMap = Record<string, CodeInfo>
-
 export default function HomeScreen () {
   const router = useRouter()
-  const { request, isReady, peerCount } = useRPC()
-
-  const [accounts, setAccounts] = useState<Account[]>([])
-  const [codes, setCodes] = useState<CodeMap>({})
-  const [vaultReady, setVaultReady] = useState(false)
+  const { accounts, codes, isReady, deleteAccount } = useVault()
   const [refreshing, setRefreshing] = useState(false)
-
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
-
-  // Init vault once the worklet is ready
-  useEffect(() => {
-    if (!isReady) return
-    ;(async () => {
-      const res = await request<{ ok: boolean }>('vault:init')
-      if (res.ok) {
-        setVaultReady(true)
-        await loadAccounts()
-      }
-    })()
-  }, [isReady])
-
-  // 1-second polling loop for live codes
-  useEffect(() => {
-    if (!vaultReady) return
-    pollRef.current = setInterval(async () => {
-      const res = await request<{ ok: boolean; codes: CodeMap }>('account:getCodes')
-      if (res.ok) setCodes(res.codes)
-    }, 1000)
-    return () => { if (pollRef.current) clearInterval(pollRef.current) }
-  }, [vaultReady, request])
-
-  const loadAccounts = useCallback(async () => {
-    const res = await request<{ ok: boolean; accounts: Account[] }>('account:list')
-    if (res.ok) setAccounts(res.accounts)
-  }, [request])
-
-  // Reload after adding a new account (coming back from /add modal)
-  useRPCEvent('account:added', () => { loadAccounts() })
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true)
-    await loadAccounts()
+    // useVault state is always live — just give a brief visual feedback
+    await new Promise<void>((r) => setTimeout(r, 400))
     setRefreshing(false)
-  }, [loadAccounts])
+  }, [])
 
   const handleDelete = useCallback((id: string) => {
     const acct = accounts.find((a) => a.id === id)
@@ -72,15 +35,11 @@ export default function HomeScreen () {
         {
           text: 'Remove',
           style: 'destructive',
-          onPress: async () => {
-            await request('account:delete', { id })
-            setAccounts((prev) => prev.filter((a) => a.id !== id))
-            setCodes((prev) => { const c = { ...prev }; delete c[id]; return c })
-          },
+          onPress: () => deleteAccount(id),
         },
       ]
     )
-  }, [accounts, request])
+  }, [accounts, deleteAccount])
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -103,7 +62,7 @@ export default function HomeScreen () {
           </View>
         </View>
         <View style={styles.headerActions}>
-          <SyncStatusBadge peerCount={peerCount} />
+          <SyncStatusBadge peerCount={0} />
           <TouchableOpacity
             style={styles.settingsBtn}
             onPress={() => router.push('/settings')}
@@ -132,7 +91,7 @@ export default function HomeScreen () {
             onLongPress={handleDelete}
           />
         )}
-        ListEmptyComponent={vaultReady ? <EmptyState /> : null}
+        ListEmptyComponent={isReady ? <EmptyState /> : null}
         contentContainerStyle={accounts.length === 0 ? styles.emptyContainer : styles.list}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={Colors.primary} />
