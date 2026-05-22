@@ -11,6 +11,7 @@ import { useRouter } from 'expo-router'
 import * as Clipboard from 'expo-clipboard'
 import * as Haptics from 'expo-haptics'
 import { useRPC } from '../src/hooks/useRPC'
+import { useVault } from '../src/hooks/useVault'
 import { useBiometrics } from '../src/hooks/useBiometrics'
 import { Colors, Typography, Spacing, Radius, Shadows } from '../src/theme'
 
@@ -55,6 +56,7 @@ function Divider () {
 export default function SettingsScreen () {
   const router = useRouter()
   const { request, peerCount } = useRPC()
+  const { accounts, deleteAccount } = useVault()
   const { isAvailable, biometricType } = useBiometrics()
 
   const [invite, setInvite] = useState<string | null>(null)
@@ -93,6 +95,25 @@ export default function SettingsScreen () {
     setAcceptInput('')
     Alert.alert('Syncing', 'Connected! Your vault will sync automatically when both devices are online.')
   }, [acceptInput, request])
+
+  const clearVault = useCallback(() => {
+    Alert.alert(
+      'Delete All Accounts',
+      `This will permanently delete all ${accounts.length} account${accounts.length !== 1 ? 's' : ''} from your vault. This cannot be undone.`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete Everything',
+          style: 'destructive',
+          onPress: async () => {
+            for (const a of accounts) await deleteAccount(a.id)
+            await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning)
+            router.back()
+          },
+        },
+      ]
+    )
+  }, [accounts, deleteAccount, router])
 
   const biometricLabel = biometricType === 'face'
     ? 'Face ID'
@@ -182,6 +203,17 @@ export default function SettingsScreen () {
           <Row label="Built with" value="Pear Runtime + Bare" chevron={false} />
           <Divider />
           <Row label="Storage" value="100% local, zero cloud" chevron={false} />
+        </Section>
+
+        {/* Danger Zone */}
+        <Section title="Danger Zone">
+          <Row
+            label="Delete All Accounts"
+            value={accounts.length > 0 ? `${accounts.length} account${accounts.length !== 1 ? 's' : ''}` : 'Empty'}
+            onPress={accounts.length > 0 ? clearVault : undefined}
+            destructive
+            chevron={false}
+          />
         </Section>
 
         <Text style={styles.footer}>
